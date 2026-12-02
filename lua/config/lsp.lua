@@ -87,6 +87,32 @@ local servers = {
   },
   angularls = {
     cmd = 'ngserver',
+    -- Only attach inside Angular workspaces (angular.json / nx.json); otherwise it
+    -- attaches to every .ts file with no root and duplicates ts_ls results.
+    config = { workspace_required = true },
+  },
+  gopls = {
+    cmd = 'gopls',
+    config = {},
+  },
+  basedpyright = {
+    cmd = 'basedpyright-langserver',
+    config = {},
+  },
+  clangd = {
+    cmd = 'clangd',
+    config = {},
+  },
+  rust_analyzer = {
+    cmd = 'rust-analyzer',
+    config = {},
+  },
+  bashls = {
+    cmd = 'bash-language-server',
+    config = {},
+  },
+  html = {
+    cmd = 'vscode-html-language-server',
     config = {},
   },
 }

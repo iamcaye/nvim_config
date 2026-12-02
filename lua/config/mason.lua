@@ -1,5 +1,11 @@
 local server_packages = {
   angularls = 'angular-language-server',
+  basedpyright = 'basedpyright',
+  bashls = 'bash-language-server',
+  clangd = 'clangd',
+  gopls = 'gopls',
+  html = 'html-lsp',
+  rust_analyzer = 'rust-analyzer',
   eslint = 'vscode-eslint-language-server',
   lua_ls = 'lua-language-server',
   ts_ls = 'typescript-language-server',
