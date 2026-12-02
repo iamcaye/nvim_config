@@ -57,6 +57,15 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
+-- Teach lua_ls about the Neovim API and the plugins used in this config.
+-- Must run before lua_ls attaches.
+require('lazydev').setup({
+  library = {
+    { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+    { path = 'snacks.nvim', words = { 'Snacks' } },
+  },
+})
+
 local servers = {
   lua_ls = {
     cmd = 'lua-language-server',
@@ -65,9 +74,6 @@ local servers = {
         Lua = {
           completion = {
             callSnippet = 'Replace',
-          },
-          diagnostics = {
-            globals = { 'vim', 'Snacks' },
           },
         },
       },
