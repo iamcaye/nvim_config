@@ -1,42 +1,29 @@
-local server_packages = {
-  angularls = 'angular-language-server',
-  basedpyright = 'basedpyright',
-  bashls = 'bash-language-server',
-  clangd = 'clangd',
-  gopls = 'gopls',
-  html = 'html-lsp',
-  rust_analyzer = 'rust-analyzer',
-  eslint = 'vscode-eslint-language-server',
-  lua_ls = 'lua-language-server',
-  ts_ls = 'typescript-language-server',
+-- Mason installs server binaries; mason-lspconfig maps them to lspconfig names
+-- and calls vim.lsp.enable() for every installed server. Per-server settings
+-- live in config/lsp.lua.
+
+-- Installed automatically on a fresh machine. Anything else installed from
+-- :Mason or :LspInstall is enabled too.
+local ensure_installed = {
+  'angularls',
+  'basedpyright',
+  'bashls',
+  'clangd',
+  'eslint',
+  'gopls',
+  'html',
+  'lua_ls',
+  'prismals',
+  'rust_analyzer',
+  'ts_ls',
 }
 
 require('mason').setup()
 
-local function install_servers(server_names)
-  if #server_names == 0 then
-    server_names = vim.tbl_keys(server_packages)
-    table.sort(server_names)
-  end
-
-  local packages = {}
-  for _, server_name in ipairs(server_names) do
-    local package_name = server_packages[server_name]
-    if not package_name then
-      error(('Unknown LSP server: %s'):format(server_name))
-    end
-    table.insert(packages, package_name)
-  end
-
-  vim.cmd('MasonInstall ' .. table.concat(packages, ' '))
-end
-
-vim.api.nvim_create_user_command('LspInstall', function(command)
-  install_servers(command.fargs)
-end, {
-  nargs = '*',
-  complete = function()
-    return vim.tbl_keys(server_packages)
-  end,
-  desc = 'Install configured language servers with Mason',
+require('mason-lspconfig').setup({
+  ensure_installed = ensure_installed,
+  automatic_enable = {
+    -- Copilot runs through copilot.vim; enabling the LSP too would duplicate it.
+    exclude = { 'copilot' },
+  },
 })

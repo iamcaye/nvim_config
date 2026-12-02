@@ -22,6 +22,7 @@ vim.pack.add({
 	{ src = gh("nvim-treesitter/nvim-treesitter-context") },
 	{ src = gh("neovim/nvim-lspconfig") },
 	{ src = gh("mason-org/mason.nvim") },
+	{ src = gh("mason-org/mason-lspconfig.nvim") },
 	{ src = gh("folke/lazydev.nvim") },
 	{ src = gh("stevearc/conform.nvim") },
 	{ src = gh("mfussenegger/nvim-lint") },

@@ -66,66 +66,26 @@ require('lazydev').setup({
   },
 })
 
-local servers = {
-  lua_ls = {
-    cmd = 'lua-language-server',
-    config = {
-      settings = {
-        Lua = {
-          completion = {
-            callSnippet = 'Replace',
-          },
-        },
+-- Servers are enabled by mason-lspconfig (config/mason.lua). Only overrides
+-- of the nvim-lspconfig defaults go here.
+vim.lsp.config('lua_ls', {
+  settings = {
+    Lua = {
+      completion = {
+        callSnippet = 'Replace',
       },
     },
   },
-  eslint = {
-    cmd = 'vscode-eslint-language-server',
-    config = {
-      settings = {
-        workingDirectories = { mode = 'auto' },
-      },
-    },
-  },
-  ts_ls = {
-    cmd = 'typescript-language-server',
-    config = {},
-  },
-  angularls = {
-    cmd = 'ngserver',
-    -- Only attach inside Angular workspaces (angular.json / nx.json); otherwise it
-    -- attaches to every .ts file with no root and duplicates ts_ls results.
-    config = { workspace_required = true },
-  },
-  gopls = {
-    cmd = 'gopls',
-    config = {},
-  },
-  basedpyright = {
-    cmd = 'basedpyright-langserver',
-    config = {},
-  },
-  clangd = {
-    cmd = 'clangd',
-    config = {},
-  },
-  rust_analyzer = {
-    cmd = 'rust-analyzer',
-    config = {},
-  },
-  bashls = {
-    cmd = 'bash-language-server',
-    config = {},
-  },
-  html = {
-    cmd = 'vscode-html-language-server',
-    config = {},
-  },
-}
+})
 
-for name, server in pairs(servers) do
-  vim.lsp.config(name, server.config)
-  if vim.fn.executable(server.cmd) == 1 then
-    vim.lsp.enable(name)
-  end
-end
+vim.lsp.config('eslint', {
+  settings = {
+    workingDirectories = { mode = 'auto' },
+  },
+})
+
+-- Only attach inside Angular workspaces (angular.json / nx.json); otherwise it
+-- attaches to every .ts file with no root and duplicates ts_ls results.
+vim.lsp.config('angularls', {
+  workspace_required = true,
+})
