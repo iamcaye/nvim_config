@@ -20,6 +20,7 @@ local languages = {
   'luadoc',
   'markdown',
   'markdown_inline',
+  'prisma',
   'python',
   'query',
   'scss',
