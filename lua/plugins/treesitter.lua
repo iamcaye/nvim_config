@@ -49,3 +49,10 @@ vim.api.nvim_create_autocmd('FileType', {
     end
   end,
 })
+
+-- Pin enclosing function/class/block headers at the top of the window.
+require('treesitter-context').setup({
+  max_lines = 3,
+  multiline_threshold = 1,
+  trim_scope = 'outer',
+})

@@ -43,6 +43,15 @@ Snacks.toggle
 Snacks.toggle.inlay_hints():map("<leader>uh")
 Snacks.toggle.indent():map("<leader>ug")
 Snacks.toggle.dim():map("<leader>uD")
+Snacks.toggle({
+	name = "Treesitter Context",
+	get = function()
+		return require("treesitter-context").enabled()
+	end,
+	set = function(state)
+		require("treesitter-context")[state and "enable" or "disable"]()
+	end,
+}):map("<leader>ut")
 
 vim.keymap.set("n", "<leader>z", function()
 	Snacks.zen()

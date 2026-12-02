@@ -19,6 +19,7 @@ vim.pack.add({
 	{ src = gh("folke/snacks.nvim") },
 	{ src = gh("nvim-treesitter/nvim-treesitter") },
 	{ src = gh("nvim-treesitter/nvim-treesitter-textobjects") },
+	{ src = gh("nvim-treesitter/nvim-treesitter-context") },
 	{ src = gh("neovim/nvim-lspconfig") },
 	{ src = gh("mason-org/mason.nvim") },
 	{ src = gh("folke/lazydev.nvim") },
