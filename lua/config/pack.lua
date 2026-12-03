@@ -4,6 +4,9 @@ end
 
 vim.pack.add({
 	{ src = gh("Shatur/neovim-ayu"), name = "neovim-ayu" },
+	{ src = gh("folke/tokyonight.nvim") },
+	{ src = gh("catppuccin/nvim"), name = "catppuccin" },
+	{ src = gh("ellisonleao/gruvbox.nvim") },
 	{ src = gh("nvim-lua/plenary.nvim") },
 	{ src = gh("nvim-telescope/telescope.nvim") },
 	{ src = gh("nvim-telescope/telescope-ui-select.nvim") },
@@ -13,6 +16,7 @@ vim.pack.add({
 	{ src = gh("nvim-lualine/lualine.nvim") },
 	{ src = gh("ThePrimeagen/harpoon"), version = "harpoon2" },
 	{ src = gh("lewis6991/gitsigns.nvim") },
+	{ src = gh("tpope/vim-fugitive") },
 	{ src = gh("Juksuu/worktrees.nvim") },
 	{ src = gh("numToStr/Comment.nvim") },
 	{ src = gh("folke/which-key.nvim") },

@@ -14,7 +14,7 @@ end
 
 require('lualine').setup({
   options = {
-    theme = 'ayu',
+    theme = 'auto',
     icons_enabled = true,
     globalstatus = false,
   },

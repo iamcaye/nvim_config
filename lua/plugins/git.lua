@@ -37,6 +37,7 @@ require('gitsigns').setup({
         map('n', '<leader>hR', gitsigns.reset_buffer, 'Reset buffer')
         map('n', '<leader>hp', gitsigns.preview_hunk, 'Preview hunk')
         map('n', '<leader>hb', gitsigns.blame_line, 'Blame line')
+        map('n', '<leader>gB', gitsigns.blame, 'Blame file')
         map('n', '<leader>hd', gitsigns.diffthis, 'Diff against index')
         map('n', '<leader>hD', function()
             gitsigns.diffthis('@')

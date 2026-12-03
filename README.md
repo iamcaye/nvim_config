@@ -9,7 +9,7 @@ Configuracion nueva para Neovim 0.12.
   compatibilidad antiguas.
 - Usar `vim.pack` como gestor nativo de plugins.
 - Mantener una estructura modular y facil de auditar.
-- Usar `ayu` como tema unico.
+- Ofrecer varios temas de color, con `ayu` como predeterminado.
 
 ## Instalacion
 
@@ -58,4 +58,8 @@ docs/
 
 ## Notas
 
-Esta config no incluye `caye-ember.lua`; el tema activo es `ayu`.
+Esta config no incluye `caye-ember.lua`. El tema predeterminado es `ayu`.
+Puedes cambiarlo durante la sesion con `:colorscheme ayu`,
+`:colorscheme tokyonight`, `:colorscheme catppuccin` o
+`:colorscheme gruvbox`. Usa `<Tab>` despues de `:colorscheme ` para ver
+tambien las variantes disponibles de cada tema.
