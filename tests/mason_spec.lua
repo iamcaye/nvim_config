@@ -1,27 +1,24 @@
 local config_dir = vim.fn.fnamemodify(debug.getinfo(1, 'S').source:sub(2), ':p:h:h')
 vim.opt.runtimepath:prepend(config_dir)
 
-local registered_command
 local mason_setup_called = false
-local executed_commands = {}
-
-local original_create_user_command = vim.api.nvim_create_user_command
-local original_cmd = vim.cmd
-
-vim.api.nvim_create_user_command = function(name, callback, options)
-  registered_command = { name = name, callback = callback, options = options }
-end
-
-vim.cmd = function(command)
-  table.insert(executed_commands, command)
-end
+local mason_lspconfig_opts
 
 package.loaded['config.mason'] = nil
 package.loaded['mason'] = nil
+package.loaded['mason-lspconfig'] = nil
 package.preload['mason'] = function()
   return {
-    setup = function(options)
+    setup = function()
       mason_setup_called = true
+    end,
+  }
+end
+package.preload['mason-lspconfig'] = function()
+  return {
+    setup = function(opts)
+      assert(mason_setup_called, 'mason must be set up before mason-lspconfig')
+      mason_lspconfig_opts = opts
     end,
   }
 end
@@ -30,20 +27,22 @@ local ok, err = pcall(require, 'config.mason')
 
 assert(ok, err)
 assert(mason_setup_called, 'config.mason must configure Mason')
-assert(registered_command.name == 'LspInstall', 'must register :LspInstall')
-assert(registered_command.options.nargs == '*', ':LspInstall accepts zero or more servers')
+assert(mason_lspconfig_opts, 'config.mason must configure mason-lspconfig')
 
-registered_command.callback({ fargs = { 'angularls', 'lua_ls', 'ts_ls' } })
-assert(
-  executed_commands[1] == 'MasonInstall angular-language-server lua-language-server typescript-language-server',
-  ':LspInstall must translate LSP names to Mason package names'
-)
+local installed = {}
+for _, name in ipairs(mason_lspconfig_opts.ensure_installed or {}) do
+  installed[name] = true
+end
+for _, name in ipairs({ 'lua_ls', 'ts_ls', 'eslint', 'angularls', 'gopls', 'prismals' }) do
+  assert(installed[name], ('ensure_installed must include %s'):format(name))
+end
 
-local invalid_ok = pcall(registered_command.callback, { fargs = { 'unknown_server' } })
-assert(not invalid_ok, ':LspInstall must reject unknown servers')
+local enable = mason_lspconfig_opts.automatic_enable
+assert(type(enable) == 'table', 'automatic_enable must be configured')
+assert(vim.tbl_contains(enable.exclude or {}, 'copilot'), 'copilot LSP must be excluded (copilot.vim handles it)')
 
-vim.api.nvim_create_user_command = original_create_user_command
-vim.cmd = original_cmd
 package.preload['mason'] = nil
+package.preload['mason-lspconfig'] = nil
 package.loaded['mason'] = nil
+package.loaded['mason-lspconfig'] = nil
 package.loaded['config.mason'] = nil

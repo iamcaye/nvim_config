@@ -57,43 +57,35 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
-local servers = {
-  lua_ls = {
-    cmd = 'lua-language-server',
-    config = {
-      settings = {
-        Lua = {
-          completion = {
-            callSnippet = 'Replace',
-          },
-          diagnostics = {
-            globals = { 'vim', 'Snacks' },
-          },
-        },
-      },
-    },
+-- Teach lua_ls about the Neovim API and the plugins used in this config.
+-- Must run before lua_ls attaches.
+require('lazydev').setup({
+  library = {
+    { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+    { path = 'snacks.nvim', words = { 'Snacks' } },
   },
-  eslint = {
-    cmd = 'vscode-eslint-language-server',
-    config = {
-      settings = {
-        workingDirectories = { mode = 'auto' },
-      },
-    },
-  },
-  ts_ls = {
-    cmd = 'typescript-language-server',
-    config = {},
-  },
-  angularls = {
-    cmd = 'ngserver',
-    config = {},
-  },
-}
+})
 
-for name, server in pairs(servers) do
-  vim.lsp.config(name, server.config)
-  if vim.fn.executable(server.cmd) == 1 then
-    vim.lsp.enable(name)
-  end
-end
+-- Servers are enabled by mason-lspconfig (config/mason.lua). Only overrides
+-- of the nvim-lspconfig defaults go here.
+vim.lsp.config('lua_ls', {
+  settings = {
+    Lua = {
+      completion = {
+        callSnippet = 'Replace',
+      },
+    },
+  },
+})
+
+vim.lsp.config('eslint', {
+  settings = {
+    workingDirectories = { mode = 'auto' },
+  },
+})
+
+-- Only attach inside Angular workspaces (angular.json / nx.json); otherwise it
+-- attaches to every .ts file with no root and duplicates ts_ls results.
+vim.lsp.config('angularls', {
+  workspace_required = true,
+})

@@ -1,0 +1,11 @@
+// Default markdownlint rules for nvim-lint. Only used when the project has no
+// .markdownlint.* config of its own (see lua/plugins/format.lua).
+{
+  "default": true,
+  // Line length: prose wraps naturally; an 80-char limit floods every README.
+  "MD013": false,
+  // Inline HTML (<details>, <img>, <br>) is common and intentional.
+  "MD033": false,
+  // Table pipe/padding style: cosmetic, and prettier already formats tables.
+  "MD060": false
+}

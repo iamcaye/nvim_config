@@ -27,6 +27,23 @@ lint.linters_by_ft = {
   markdown = { 'markdownlint' },
 }
 
+-- Use the project's own markdownlint config when it has one; otherwise fall
+-- back to the defaults in this repo, which silence the noisiest rules.
+local markdownlint_configs = {
+  '.markdownlint.jsonc',
+  '.markdownlint.json',
+  '.markdownlint.yaml',
+  '.markdownlint.yml',
+  '.markdownlintrc',
+}
+lint.linters.markdownlint.args = {
+  '--stdin',
+  function()
+    local found = vim.fs.find(markdownlint_configs, { upward = true, path = vim.fn.expand('%:p:h') })[1]
+    return '--config=' .. (found or (vim.fn.stdpath('config') .. '/markdownlint.jsonc'))
+  end,
+}
+
 vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
   group = vim.api.nvim_create_augroup('caye_lint', { clear = true }),
   callback = function()
